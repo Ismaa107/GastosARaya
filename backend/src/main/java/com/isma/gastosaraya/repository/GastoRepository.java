@@ -1,11 +1,16 @@
 package com.isma.gastosaraya.repository;
 
 import com.isma.gastosaraya.model.Gasto;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Acceso a los gastos en la base de datos.
+ * Todas las consultas filtran por usuario y descartan los gastos eliminados (borrado lógico).
+ */
 public interface GastoRepository extends JpaRepository <Gasto, Long> {
 
 	/**

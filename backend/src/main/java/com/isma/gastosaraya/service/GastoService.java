@@ -10,8 +10,9 @@ import com.isma.gastosaraya.model.Usuario;
 import com.isma.gastosaraya.repository.CategoriaRepository;
 import com.isma.gastosaraya.repository.GastoRepository;
 import com.isma.gastosaraya.repository.UsuarioRepository;
-import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;

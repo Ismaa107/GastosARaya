@@ -18,7 +18,7 @@ import java.util.Map;
 public class ErrorResponse {
 
 	// LinkedHashMap guarda los campos en el orden en que se añaden,
-	// y empieza vacío para que mapaErrores nunca sea null.
+	// y empieza vacío para que errores nunca sea null.
 	private LocalDateTime fecha;
 	private int codigo;
 	private String mensaje;

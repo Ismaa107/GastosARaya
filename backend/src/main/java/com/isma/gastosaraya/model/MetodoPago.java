@@ -13,10 +13,10 @@ public enum MetodoPago {
 	private final String nombre;
 
 	/**
-	* Crea un método de pago con su texto visible.
-	*
-	* @param nombre texto que se muestra al usuario
-	*/
+	 * Crea un método de pago con su texto visible.
+	 *
+	 * @param nombre texto que se muestra al usuario
+	 */
 	MetodoPago (String nombre) {
 
 		this.nombre = nombre;

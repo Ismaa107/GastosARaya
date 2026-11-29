@@ -1,6 +1,7 @@
 package com.isma.gastosaraya.repository;
 
 import com.isma.gastosaraya.model.Usuario;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**

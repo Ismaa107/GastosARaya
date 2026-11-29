@@ -2,13 +2,19 @@ package com.isma.gastosaraya.controller;
 
 import com.isma.gastosaraya.dto.CategoriaResponse;
 import com.isma.gastosaraya.service.CategoriaService;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-
+// @RestController: clase que recibe peticiones HTTP.
+// Lo que devuelven sus métodos se convierte a JSON automáticamente (con Jackson).
+// @RequestMapping: parte común de la ruta de todos los endpoints de la clase.
+/**
+ * Recibe las peticiones sobre las categorías fijas.
+ */
 @RestController
 @RequestMapping ("/api/categorias")
 public class CategoriaController {

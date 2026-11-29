@@ -1,0 +1,413 @@
+{
+  "info": {
+    "_postman_id": "862fa891-339a-484f-af36-697e39af89a9",
+    "name": "Gastos a Raya",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56425193"
+  },
+  "item": [
+    {
+      "name": "Listar categorías",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categorias",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar gastos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test (\"Hay 42 gastos activos\", function () {\r\n\tpm.expect (pm.response.json ().length).to.eql (42);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver gasto",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Método no admitido",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ruta inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastoss",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastoss"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver gasto con id no numérico",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "abc"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver gasto eliminado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/43",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "43"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver gasto inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear gasto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set (\"gastoId\", pm.response.json ().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\t\"nombre\": \"Cena con amigos\",\r\n\t\"importe\": 45.80,\r\n\t\"fecha\": \"2026-11-28\",\r\n\t\"categoriaId\": 5,\r\n\t\"metodoPago\": \"TARJETA\",\r\n\t\"descripcion\": \"Pizzería del centro\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear gasto con método de pago no válido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\t\"nombre\": \"Cena con amigos\",\r\n\t\"importe\": 45.80,\r\n\t\"fecha\": \"2026-11-28\",\r\n\t\"categoriaId\": 5,\r\n\t\"metodoPago\": \"PAYPAL\",\r\n\t\"descripcion\": \"Pizzería del centro\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear gasto con fecha futura",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\t\"nombre\": \"Cena con amigos\",\r\n\t\"importe\": 45.805,\r\n\t\"fecha\": \"2030-01-01\",\r\n\t\"categoriaId\": 5,\r\n\t\"metodoPago\": \"TARJETA\",\r\n\t\"descripcion\": \"Pizzería del centro\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear gasto vacío",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear gasto con importe negativo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\t\"nombre\": \"Cena con amigos\",\r\n\t\"importe\": -5,\r\n\t\"fecha\": \"2026-11-28\",\r\n\t\"categoriaId\": 5,\r\n\t\"metodoPago\": \"TARJETA\",\r\n\t\"descripcion\": \"Pizzería del centro\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Editar gasto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"categoriaId\": 5,\r\n    \"categoriaNombre\": \"Restaurantes\",\r\n    \"descripcion\": \"Pizzería del centro\",\r\n    \"fecha\": \"2026-01-01\",\r\n    \"id\": 45,\r\n    \"importe\": 52.30,\r\n    \"metodoPago\": \"TARJETA\",\r\n    \"metodoPagoNombre\": \"Tarjeta\",\r\n    \"nombre\": \"Cena con amigos\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gastos/{{gastoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "{{gastoId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Borrar gasto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/{{gastoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "{{gastoId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver gasto borrado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/{{gastoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "{{gastoId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear gasto con categoría inexistente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"categoriaId\": 99,\r\n    \"categoriaNombre\": \"Restaurantes\",\r\n    \"descripcion\": \"Pizzería del centro\",\r\n    \"fecha\": \"2026-11-28\",\r\n    \"id\": 45,\r\n    \"importe\": 52.30,\r\n    \"metodoPago\": \"TARJETA\",\r\n    \"metodoPagoNombre\": \"Tarjeta\",\r\n    \"nombre\": \"Cena con amigos\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "gastoId",
+      "value": ""
+    }
+  ]
+}

@@ -2,6 +2,7 @@ package com.isma.gastosaraya.mapper;
 
 import com.isma.gastosaraya.dto.CategoriaResponse;
 import com.isma.gastosaraya.model.Categoria;
+
 import org.springframework.stereotype.Component;
 
 // @Component: Spring crea una única instancia de esta clase y la inyecta donde se

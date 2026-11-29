@@ -1,6 +1,7 @@
 package com.isma.gastosaraya.exception;
 
 import com.isma.gastosaraya.dto.ErrorResponse;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -40,7 +41,7 @@ public class GlobalExceptionHandler {
 	 */
 	@ExceptionHandler (RecursoNoEncontradoException.class)
 	@ResponseStatus (HttpStatus.NOT_FOUND)
-	public ErrorResponse manejarRecursoEncontrado (RecursoNoEncontradoException e) {
+	public ErrorResponse manejarRecursoNoEncontrado (RecursoNoEncontradoException e) {
 
 		return crearRespuesta (HttpStatus.NOT_FOUND, e.getMessage ());
 
@@ -102,8 +103,7 @@ public class GlobalExceptionHandler {
 	@ResponseStatus (HttpStatus.BAD_REQUEST)
 	public ErrorResponse manejarTipoNoValido (MethodArgumentTypeMismatchException e) {
 
-		return crearRespuesta (HttpStatus.BAD_REQUEST, "El valor %s no es válido para %s.".formatted (e.getValue (),
-																									e.getName ()));
+		return crearRespuesta (HttpStatus.BAD_REQUEST, "El valor %s no es válido para %s.".formatted (e.getValue (), e.getName ()));
 
 	}
 
@@ -131,8 +131,7 @@ public class GlobalExceptionHandler {
 	@ResponseStatus (HttpStatus.METHOD_NOT_ALLOWED)
 	public ErrorResponse manejarMetodoNoAdmitido (HttpRequestMethodNotSupportedException e) {
 
-		return crearRespuesta (HttpStatus.METHOD_NOT_ALLOWED, "Esta ruta no admite el método %s."
-																.formatted (e.getMethod ()));
+		return crearRespuesta (HttpStatus.METHOD_NOT_ALLOWED, "Esta ruta no admite el método %s.".formatted (e.getMethod ()));
 
 	}
 
@@ -147,6 +146,8 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler (Exception.class)
 	@ResponseStatus (HttpStatus.INTERNAL_SERVER_ERROR)
 	public ErrorResponse manejarErrorInesperado (Exception e) {
+
+		log.error ("Error inesperado.", e);
 
 		return crearRespuesta (HttpStatus.INTERNAL_SERVER_ERROR, "Ha ocurrido un error inesperado.");
 
