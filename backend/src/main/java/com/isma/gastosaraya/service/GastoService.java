@@ -157,7 +157,7 @@ public class GastoService {
 
 		if (gasto == null) {
 
-			throw new RecursoNoEncontradoException ("No existe el gasto con el id %d".formatted (id));
+			throw new RecursoNoEncontradoException ("No existe el gasto con el id %d.".formatted (id));
 
 		}
 
@@ -178,7 +178,7 @@ public class GastoService {
 
 		if (categoria == null) {
 
-			throw new RecursoNoEncontradoException ("No existe la categoría con el id %d".formatted (categoriaId));
+			throw new RecursoNoEncontradoException ("No existe la categoría con el id %d.".formatted (categoriaId));
 
 		}
 
@@ -199,7 +199,7 @@ public class GastoService {
 
 		if (usuario == null) {
 
-			throw new RecursoNoEncontradoException ("No existe el usuario con el id %d".formatted (usuarioId));
+			throw new RecursoNoEncontradoException ("No existe el usuario con el id %d.".formatted (usuarioId));
 
 		}
 
