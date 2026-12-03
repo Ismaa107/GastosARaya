@@ -61,6 +61,20 @@ public class GlobalExceptionHandler {
 
 	}
 
+	/**
+	 * Responde 401 cuando el email o la contraseña del inicio de sesión no son correctos.
+	 *
+	 * @param e excepción lanzada por el servicio
+	 * @return respuesta de error con código 401
+	 */
+	@ExceptionHandler (CredencialesIncorrectasException.class)
+	@ResponseStatus (HttpStatus.UNAUTHORIZED)
+	public ErrorResponse manejarCredencialesIncorrectas (CredencialesIncorrectasException e) {
+
+		return crearRespuesta (HttpStatus.UNAUTHORIZED, e.getMessage ());
+
+	}
+
 	// MethodArgumentNotValidException: la lanza @Valid cuando alguna regla del DTO no se cumple.
 	// getFieldErrors () trae cada campo con el "message" de su anotación.
 	/**

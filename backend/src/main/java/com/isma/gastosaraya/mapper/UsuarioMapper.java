@@ -1,5 +1,6 @@
 package com.isma.gastosaraya.mapper;
 
+import com.isma.gastosaraya.dto.LoginResponse;
 import com.isma.gastosaraya.dto.RegistroRequest;
 import com.isma.gastosaraya.dto.UsuarioResponse;
 import com.isma.gastosaraya.model.Usuario;
@@ -42,6 +43,23 @@ public class UsuarioMapper {
 		response.setId (usuario.getId ());
 		response.setNombre (usuario.getNombre ());
 		response.setEmail (usuario.getEmail ());
+
+		return response;
+
+	}
+
+	/**
+	 * Prepara la respuesta de un inicio de sesión correcto.
+	 *
+	 * @param usuario usuario que ha iniciado sesión
+	 * @param token token JWT generado para él
+	 * @return token y nombre del usuario
+	 */
+	public LoginResponse convertirALoginResponse (Usuario usuario, String token) {
+
+		LoginResponse response = new LoginResponse ();
+		response.setToken (token);
+		response.setNombre (usuario.getNombre());
 
 		return response;
 

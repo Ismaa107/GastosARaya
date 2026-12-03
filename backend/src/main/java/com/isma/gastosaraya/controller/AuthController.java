@@ -1,5 +1,7 @@
 package com.isma.gastosaraya.controller;
 
+import com.isma.gastosaraya.dto.LoginRequest;
+import com.isma.gastosaraya.dto.LoginResponse;
 import com.isma.gastosaraya.dto.RegistroRequest;
 import com.isma.gastosaraya.dto.UsuarioResponse;
 import com.isma.gastosaraya.service.AuthService;
@@ -13,7 +15,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Recibe las peticiones públicas de registro???y, desde el paso 5.4, de inicio de sesión???.
+ * Recibe las peticiones públicas de registro e inicio de sesión.
  */
 @RestController
 @RequestMapping ("/api/auth")
@@ -43,6 +45,19 @@ public class AuthController {
 	public UsuarioResponse registrar (@Valid @RequestBody RegistroRequest request) {
 
 		return authService.registrar (request);
+
+	}
+
+	/**
+	 * Inicia sesión y devuelve el token que React enviará en cada petición.
+	 *
+	 * @param request email y contraseña
+	 * @return token y nombre del usuario (200)
+	 */
+	@PostMapping ("/login")
+	public LoginResponse iniciarSesion (@Valid @RequestBody LoginRequest request) {
+
+		return authService.iniciarSesion (request);
 
 	}
 
