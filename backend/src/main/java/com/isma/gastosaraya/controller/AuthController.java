@@ -3,9 +3,14 @@ package com.isma.gastosaraya.controller;
 import com.isma.gastosaraya.dto.RegistroRequest;
 import com.isma.gastosaraya.dto.UsuarioResponse;
 import com.isma.gastosaraya.service.AuthService;
+
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Recibe las peticiones públicas de registro???y, desde el paso 5.4, de inicio de sesión???.

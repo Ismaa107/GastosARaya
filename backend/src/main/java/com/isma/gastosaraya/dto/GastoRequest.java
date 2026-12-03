@@ -1,7 +1,13 @@
 package com.isma.gastosaraya.dto;
 
 import com.isma.gastosaraya.model.MetodoPago;
-import jakarta.validation.constraints.*;
+
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
