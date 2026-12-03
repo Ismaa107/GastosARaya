@@ -47,6 +47,20 @@ public class GlobalExceptionHandler {
 
 	}
 
+	/**
+	 * Responde 409 cuando se intenta registrar un email que ya existe.
+	 *
+	 * @param e excepción lanzada por un servicio
+	 * @return respuesta de error con código 409
+	 */
+	@ExceptionHandler (EmailDuplicadoException.class)
+	@ResponseStatus (HttpStatus.CONFLICT)
+	public ErrorResponse manejarEmailDuplicado (EmailDuplicadoException e) {
+
+		return crearRespuesta (HttpStatus.CONFLICT, e.getMessage ());
+
+	}
+
 	// MethodArgumentNotValidException: la lanza @Valid cuando alguna regla del DTO no se cumple.
 	// getFieldErrors () trae cada campo con el "message" de su anotación.
 	/**
