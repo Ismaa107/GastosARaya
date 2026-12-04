@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -72,6 +73,22 @@ public class GlobalExceptionHandler {
 	public ErrorResponse manejarCredencialesIncorrectas (CredencialesIncorrectasException e) {
 
 		return crearRespuesta (HttpStatus.UNAUTHORIZED, e.getMessage ());
+
+	}
+
+	// AuthenticationException: la lanza Spring Security cuando una ruta protegida
+	// llega sin token o con un token que no es válido o ha caducado.
+	/**
+	 * Responde 401 cuando una petición a una ruta protegida no trae un token válido.
+	 *
+	 * @param e excepción lanzada por Spring Security
+	 * @return respuesta de error con código 401
+	 */
+	@ExceptionHandler (AuthenticationException.class)
+	@ResponseStatus (HttpStatus.UNAUTHORIZED)
+	public ErrorResponse manejarNoAutenticado (AuthenticationException e) {
+
+		return crearRespuesta (HttpStatus.UNAUTHORIZED, "Inicia sesión para continuar.");
 
 	}
 
