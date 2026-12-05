@@ -14,6 +14,7 @@ import com.isma.gastosaraya.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,14 +49,20 @@ public class GastoService {
 	}
 
 	/**
-	 * Obtiene los gastos no eliminados de un usuario, del más reciente al más antiguo.
+	 * Obtiene los gastos no eliminados de un usuario que cumplen los filtros, del más reciente al más antiguo.
+	 * Los filtros que llegan a null no se aplican.
 	 *
+	 * @param fechaDesde fecha mínima (incluida) o null
+	 * @param fechaHasta fecha máxima (incluida) o null
+	 * @param categoriaId id de la categoría o null
+	 * @param texto texto que se busca en el nombre y la descripción, sin distinguir mayúsculas, o null
 	 * @param usuarioId id del usuario
 	 * @return lista de gastos en formato de respuesta
 	 */
-	public List <GastoResponse> listarGastos (Long usuarioId) {
+	public List <GastoResponse> listarGastos (LocalDate fechaDesde, LocalDate fechaHasta, Long categoriaId, String texto, Long usuarioId) {
 
-		List <Gasto> listaGastos = gastoRepository.findByUsuarioIdAndEliminadoFalseOrderByFechaDesc (usuarioId);
+		String patron = crearPatronBusqueda (texto);
+		List <Gasto> listaGastos = gastoRepository.findByFiltros (usuarioId, fechaDesde, fechaHasta, categoriaId, patron);
 		List <GastoResponse> listaRespuestas = new ArrayList <> ();
 
 		for (Gasto g : listaGastos) {
@@ -205,6 +212,20 @@ public class GastoService {
 		}
 
 		return usuario;
+
+	}
+
+	private String crearPatronBusqueda (String texto) {
+
+		String patron = null;
+
+		if (texto != null && !texto.isBlank ()) {
+
+			patron = "%" + texto.trim ().toLowerCase () + "%";
+
+		}
+
+		return patron;
 
 	}
 

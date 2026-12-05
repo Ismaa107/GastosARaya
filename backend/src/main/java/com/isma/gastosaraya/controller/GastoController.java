@@ -5,6 +5,7 @@ import com.isma.gastosaraya.dto.GastoResponse;
 import com.isma.gastosaraya.service.GastoService;
 
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,9 +15,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.List;
 
 // @AuthenticationPrincipal: Spring copia en el parámetro el usuario
@@ -43,16 +46,28 @@ public class GastoController {
 
 	}
 
+	// @RequestParam: copia en el parámetro un valor de la URL (GET /api/gastos?categoriaId=5&texto=compra).
+	// required = false: el valor es opcional si no viene en la URL, el parámetro vale null.
+	// @DateTimeFormat (iso = DateTimeFormat.ISO.DATE): la fecha llega con el formato yyyy-MM-dd (2000-01-01).
 	/**
-	 * Devuelve los gastos del usuario, del más reciente al más antiguo.
+	 * Devuelve los gastos del usuario que cumplen los filtros, del más reciente al más antiguo.
+	 * Todos los filtros son opcionales y se pueden combinar.
 	 *
+	 * @param fechaDesde fecha mínima con el formato yyyy-MM-dd
+	 * @param fechaHasta fecha máxima con el formato yyyy-MM-dd
+	 * @param categoriaId id de la categoría
+	 * @param texto texto que se busca en el nombre y la descripción, sin distinguir mayúsculas
 	 * @param usuarioId id del usuario que hace la petición (del token)
 	 * @return lista de gastos
 	 */
 	@GetMapping
-	public List <GastoResponse> listarGastos (@AuthenticationPrincipal Long usuarioId) {
+	public List <GastoResponse> listarGastos (@RequestParam (required = false) @DateTimeFormat (iso = DateTimeFormat.ISO.DATE) LocalDate fechaDesde,
+											  @RequestParam (required = false) @DateTimeFormat (iso = DateTimeFormat.ISO.DATE) LocalDate fechaHasta,
+											  @RequestParam (required = false) Long categoriaId,
+											  @RequestParam (required = false) String texto,
+											  @AuthenticationPrincipal Long usuarioId) {
 
-		return gastoService.listarGastos (usuarioId);
+		return gastoService.listarGastos (fechaDesde, fechaHasta, categoriaId, texto, usuarioId);
 
 	}
 

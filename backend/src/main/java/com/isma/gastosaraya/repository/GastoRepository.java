@@ -3,7 +3,9 @@ package com.isma.gastosaraya.repository;
 import com.isma.gastosaraya.model.Gasto;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,14 +15,34 @@ import java.util.Optional;
  */
 public interface GastoRepository extends JpaRepository <Gasto, Long> {
 
+	// @Query: consulta escrita a mano en JPQL, el lenguaje de consultas de JPA.
+	// Similar a SQL, usa las clases y sus atributos (Gasto, g.categoria.id), no las tablas.
+	// :usuarioId, :fechaDesde, etc: parámetros con nombre. Spring les da el valor del parámetro del método que se llama igual.
+	// :fechaDesde IS NULL OR: si el filtro llega a null, la condición se cumple siempre y el filtro no se aplica.
+	// CAST (:fechaDesde AS LocalDate): indica a PostgreSQL que el parámetro es una fecha,
+	// sin eso "? IS NULL" no sabe de qué tipo es y falla.
+	// LIKE compara con un patrón. % significa "cualquier texto" ('%compra%' = contiene "compra").
 	/**
-	 * Obtiene los gastos activos de un usuario, del más reciente al más antiguo.
-	 * ???En el paso 6.1 se sustituirá por una consulta con filtros y páginas.???
+	 * Obtiene los gastos activos de un usuario que cumplen los filtros, del más reciente al más antiguo.
+	 * Los filtros que llegan a null no se aplican.
 	 *
 	 * @param usuarioId id del usuario
-	 * @return lista de gastos no eliminados del usuario
+	 * @param fechaDesde fecha mínima o null
+	 * @param fechaHasta fecha máxima o null
+	 * @param categoriaId id de la categoría o null
+	 * @param patron texto buscado en minúsculas y entre % ("%compra%") o null
+	 * @return lista de gastos que cumplen los filtros
 	 */
-	List <Gasto> findByUsuarioIdAndEliminadoFalseOrderByFechaDesc (Long usuarioId);
+	@Query ("""
+			SELECT g FROM Gasto g
+			WHERE g.usuario.id = :usuarioId
+			AND g.eliminado = false
+			AND (CAST (:fechaDesde AS LocalDate) IS NULL OR g.fecha >= :fechaDesde)
+			AND (CAST (:fechaHasta AS LocalDate) IS NULL OR g.fecha <= :fechaHasta)
+			AND (:categoriaId IS NULL OR g.categoria.id = :categoriaId)
+			AND (:patron IS NULL OR LOWER (g.nombre) LIKE :patron OR LOWER (g.descripcion) LIKE :patron)
+			ORDER BY g.fecha DESC, g.id DESC""")
+	List <Gasto> findByFiltros (Long usuarioId, LocalDate fechaDesde, LocalDate fechaHasta, Long categoriaId, String patron);
 
 	// Optional: un contenedor que puede tener un gasto o estar vacío.
 	// En el servicio se usa .orElse (null) y una cláusula de guarda (comprobación al inicio

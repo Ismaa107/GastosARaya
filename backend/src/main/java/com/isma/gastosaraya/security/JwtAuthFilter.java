@@ -28,7 +28,7 @@ import java.util.List;
 public class JwtAuthFilter extends OncePerRequestFilter {
 
 	private static final String PREFIJO_BEARER = "Bearer ";
-	private static final Logger LOG = LoggerFactory.getLogger (JwtAuthFilter.class);
+	private static final Logger log = LoggerFactory.getLogger (JwtAuthFilter.class);
 
 	private final JwtService jwtService;
 	private final UsuarioRepository usuarioRepository;
@@ -99,7 +99,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
 		} catch (JwtException | IllegalArgumentException e) {
 
-			LOG.debug ("Token JWT no válido: {}", e.getMessage ());
+			log.debug ("Token JWT no válido: {}", e.getMessage ());
 
 		}
 
