@@ -88,7 +88,7 @@ public class SecurityConfig {
 
 		// Spring Security solo se configura con lambdas.
 		http.csrf (csrf -> csrf.disable ());
-		http.cors (cors -> cors.configurationSource (crearConfigurationCors ()));
+		http.cors (cors -> cors.configurationSource (crearConfiguracionCors ()));
 		http.sessionManagement (sesion -> sesion.sessionCreationPolicy (SessionCreationPolicy.STATELESS));
 		http.authorizeHttpRequests (reglas -> reglas
 			.requestMatchers ("/api/auth/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**")
@@ -110,7 +110,7 @@ public class SecurityConfig {
 	 *
 	 * @return reglas de CORS para las rutas /api/**
 	 */
-	private CorsConfigurationSource crearConfigurationCors () {
+	private CorsConfigurationSource crearConfiguracionCors () {
 
 		CorsConfiguration configuration = new CorsConfiguration ();
 		configuration.setAllowedOrigins (List.of (origenFrontend));

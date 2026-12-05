@@ -61,7 +61,7 @@ public class AuthService {
 
 		}
 
-		String hashContrasena = passwordEncoder.encode (request.getContrasena());
+		String hashContrasena = passwordEncoder.encode (request.getContrasena ());
 		Usuario usuario = usuarioMapper.convertirAEntidad (request, email, hashContrasena);
 		Usuario usuarioGuardado = usuarioRepository.save (usuario);
 
@@ -83,7 +83,7 @@ public class AuthService {
 		String email = normalizarEmail (request.getEmail ());
 		Usuario usuario = usuarioRepository.findByEmail (email).orElse (null);
 
-		if (usuario == null || !passwordEncoder.matches (request.getContrasena (), usuario.getContrasena())) {
+		if (usuario == null || !passwordEncoder.matches (request.getContrasena (), usuario.getContrasena ())) {
 
 			throw new CredencialesIncorrectasException ("El email o la contraseña no son correctos.");
 

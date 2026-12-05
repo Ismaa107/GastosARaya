@@ -1,10 +1,5 @@
 package com.isma.gastosaraya.security;
 
-// OncePerRequestFilter: filtro de Spring que se ejecuta una vez en cada petición, antes de que
-// llegue al controlador. Es el "portero" del flujo JWT.
-// SecurityContextHolder: sitio donde Spring Security guarda quién hace la petición actual. Si el
-// filtro no guarda a nadie, la petición es anónima y las rutas protegidas responden 401.
-
 import com.isma.gastosaraya.model.Usuario;
 import com.isma.gastosaraya.repository.UsuarioRepository;
 
@@ -22,6 +17,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
+// OncePerRequestFilter: filtro de Spring que se ejecuta una vez en cada petición,
+// antes de que llegue al controlador.
+// SecurityContextHolder: sitio donde Spring Security guarda quién hace la petición actual.
+// Si el filtro no guarda a nadie, la petición es anónima y las rutas protegidas responden 401.
 /**
  * Lee el token JWT de la cabecera Authorization, si es válido, identifica al usuario que hace la petición.
  * No lleva @Component: lo crea SecurityConfig, para que Spring no lo registre dos veces.
@@ -100,7 +99,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
 		} catch (JwtException | IllegalArgumentException e) {
 
-			LOG.debug ("Token JWT no váilido: {}", e.getMessage ());
+			LOG.debug ("Token JWT no válido: {}", e.getMessage ());
 
 		}
 

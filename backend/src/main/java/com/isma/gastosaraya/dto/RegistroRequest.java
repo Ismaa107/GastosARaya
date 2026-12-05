@@ -17,7 +17,7 @@ import lombok.Setter;
 public class RegistroRequest {
 
 	@NotBlank (message = "Introduce tu nombre.")
-	@Size(max = 50, message = "El nombre no puede superar los 50 caracteres.")
+	@Size (max = 50, message = "El nombre no puede superar los 50 caracteres.")
 	private String nombre;
 
 	@NotBlank (message = "Introduce tu email.")

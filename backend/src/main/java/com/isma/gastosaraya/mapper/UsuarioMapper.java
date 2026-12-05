@@ -60,7 +60,7 @@ public class UsuarioMapper {
 
 		LoginResponse response = new LoginResponse ();
 		response.setToken (token);
-		response.setNombre (usuario.getNombre());
+		response.setNombre (usuario.getNombre ());
 
 		return response;
 
