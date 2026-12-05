@@ -1,6 +1,7 @@
 package com.isma.gastosaraya.repository;
 
 import com.isma.gastosaraya.model.Gasto;
+import com.isma.gastosaraya.dto.TotalCategoriaResponse;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -61,6 +62,27 @@ public interface GastoRepository extends JpaRepository <Gasto, Long> {
 			AND g.eliminado = false
 			AND g.fecha BETWEEN :fechaInicio AND :fechaFin""")
 	BigDecimal sumImporteByFechas (Long usuarioId, LocalDate fechaInicio, LocalDate fechaFin);
+
+	// GROUP BY: agrupa los gastos por categoría y SUM suma los importes de cada grupo.
+	// SELECT new: crea un TotalCategoriaResponse por cada grupo con su constructor (hay que escribir el paquete completo).
+	/**
+	 * Suma los gastos activos de un usuario entre dos fechas, agrupados por categoría
+	 * y ordenados de más gasto a menos. Las categorías sin gastos no aparecen.
+	 *
+	 * @param usuarioId id del usuario
+	 * @param fechaInicio primer día del periodo
+	 * @param fechaFin último día del periodo
+	 * @return total de cada categoría con gastos en el periodo
+	 */
+	@Query ("""
+			SELECT new com.isma.gastosaraya.dto.TotalCategoriaResponse (g.categoria.id, g.categoria.nombre, SUM (g.importe))
+			FROM Gasto g
+			WHERE g.usuario.id = :usuarioId
+			AND g.eliminado = false
+			AND g.fecha BETWEEN :fechaInicio AND :fechaFin
+			GROUP BY g.categoria.id, g.categoria.nombre
+			ORDER BY SUM (g.importe) DESC""")
+	List <TotalCategoriaResponse> sumImporteGroupByCategoria (Long usuarioId, LocalDate fechaInicio, LocalDate fechaFin);
 
 	// Optional: un contenedor que puede tener un gasto o estar vacío.
 	// En el servicio se usa .orElse (null) y una cláusula de guarda (comprobación al inicio
