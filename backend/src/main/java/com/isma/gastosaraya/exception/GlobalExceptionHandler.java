@@ -76,6 +76,20 @@ public class GlobalExceptionHandler {
 
 	}
 
+	/**
+	 * Responde 400 cuando el año o el mes de la ruta están fuera de rango.
+	 *
+	 * @param e excepción lanzada por un servicio
+	 * @return respuesta de error con código 400
+	 */
+	@ExceptionHandler (PeriodoNoValidoException.class)
+	@ResponseStatus (HttpStatus.BAD_REQUEST)
+	public ErrorResponse manejarPeriodoNoValido (PeriodoNoValidoException e) {
+
+		return crearRespuesta (HttpStatus.BAD_REQUEST, e.getMessage ());
+
+	}
+
 	// AuthenticationException: la lanza Spring Security cuando una ruta protegida
 	// llega sin token o con un token que no es válido o ha caducado.
 	/**

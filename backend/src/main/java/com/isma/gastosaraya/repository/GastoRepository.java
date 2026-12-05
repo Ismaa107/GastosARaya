@@ -5,6 +5,7 @@ import com.isma.gastosaraya.model.Gasto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -43,6 +44,23 @@ public interface GastoRepository extends JpaRepository <Gasto, Long> {
 			AND (:patron IS NULL OR LOWER (g.nombre) LIKE :patron OR LOWER (g.descripcion) LIKE :patron)
 			ORDER BY g.fecha DESC, g.id DESC""")
 	List <Gasto> findByFiltros (Long usuarioId, LocalDate fechaDesde, LocalDate fechaHasta, Long categoriaId, String patron);
+
+	// SUM: suma los importes en la propia base de datos y devuelve un solo número.
+	// Si no hay ningún gasto en esas fechas, SUM devuelve null: el servicio lo convierte en 0.
+	/**
+	 * Suma los importes de los gastos activos de un usuario entre dos fechas (incluidas).
+	 *
+	 * @param usuarioId id del usuario
+	 * @param fechaInicio primer día del periodo
+	 * @param fechaFin último día del periodo
+	 * @return suma de los importes, o null si no hay gastos en el periodo
+	 */
+	@Query ("""
+			SELECT SUM (g.importe) FROM Gasto g
+			WHERE g.usuario.id = :usuarioId
+			AND g.eliminado = false
+			AND g.fecha BETWEEN :fechaInicio AND :fechaFin""")
+	BigDecimal sumImporteByFechas (Long usuarioId, LocalDate fechaInicio, LocalDate fechaFin);
 
 	// Optional: un contenedor que puede tener un gasto o estar vacío.
 	// En el servicio se usa .orElse (null) y una cláusula de guarda (comprobación al inicio

@@ -43,7 +43,8 @@ public class SecurityConfig {
 	 * @param resolver lleva los errores de seguridad a GlobalExceptionHandler
 	 * @param origen dirección de React autorizada por CORS (propiedad cors.origen)
 	 */
-	public SecurityConfig (JwtService service, UsuarioRepository repository, @Qualifier ("handlerExceptionResolver") HandlerExceptionResolver resolver,
+	public SecurityConfig (JwtService service, UsuarioRepository repository,
+						   @Qualifier ("handlerExceptionResolver") HandlerExceptionResolver resolver,
 						   @Value ("${cors.origen}") String origen) {
 
 		this.jwtService = service;
