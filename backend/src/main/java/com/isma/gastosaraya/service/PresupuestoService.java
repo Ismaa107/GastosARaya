@@ -5,14 +5,15 @@ import com.isma.gastosaraya.dto.PresupuestoResponse;
 import com.isma.gastosaraya.exception.PeriodoNoValidoException;
 import com.isma.gastosaraya.exception.RecursoNoEncontradoException;
 import com.isma.gastosaraya.mapper.PresupuestoMapper;
+import com.isma.gastosaraya.model.EstadoPresupuesto;
 import com.isma.gastosaraya.model.Presupuesto;
 import com.isma.gastosaraya.model.Usuario;
 import com.isma.gastosaraya.repository.GastoRepository;
 import com.isma.gastosaraya.repository.PresupuestoRepository;
 import com.isma.gastosaraya.repository.UsuarioRepository;
 
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -22,8 +23,8 @@ import java.time.YearMonth;
 // atDay (1) da el primer día del mes y atEndOfMonth () el último (28, 29, 30 o 31).
 // RoundingMode.HALF_UP: redondeo (89.665 pasa a 89.67).
 /**
- * Contiene la lógica de negocio del presupuesto mensual: consultarlo, fijarlo,
- * quitarlo, calcular el total gastado en el mes, lo que queda y el porcentaje consumido.
+ * Contiene la lógica de negocio del presupuesto mensual: consultarlo, fijarlo, quitarlo,
+ * calcular el total gastado, lo que queda, el porcentaje consumido y aviso (estado y mensaje).
  */
 @Service
 public class PresupuestoService {
@@ -31,6 +32,9 @@ public class PresupuestoService {
 	private static final int ANIO_MINIMO = 2000;
 	private static final int ANIO_MAXIMO = 2100;
 	private static final BigDecimal CIEN = new BigDecimal ("100");
+	private static final BigDecimal UMBRAL_AVISO = new BigDecimal ("80");
+	private static String [] NOMBRES_MESES = {"enero", "febrero", "marzo", "abril", "mayo", "junio",
+											"julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
 
 	private final PresupuestoRepository presupuestoRepository;
 	private final GastoRepository gastoRepository;
@@ -139,8 +143,8 @@ public class PresupuestoService {
 
 	/**
 	 * Crea la respuesta del presupuesto con el total gastado.
-	 * Si hay presupuesto, lo que queda (negativo si se ha superado)
-	 * y el porcentaje consumido con 2 decimales.
+	 * Si hay presupuesto, añade lo que queda (negativo si se ha superado)
+	 * y el porcentaje consumido con 2 decimales, estado del aviso y su mensaje.
 	 *
 	 * @param anio año consultado
 	 * @param mes mes consultado
@@ -157,13 +161,96 @@ public class PresupuestoService {
 
 			BigDecimal restante = presupuesto.getImporte ().subtract (totalGastado);
 			BigDecimal porcentaje = totalGastado.multiply (CIEN).divide (presupuesto.getImporte (), 2, RoundingMode.HALF_UP);
+			EstadoPresupuesto estado = calcularEstado (totalGastado, presupuesto.getImporte ());
 
 			response.setRestante (restante);
 			response.setPorcentaje (porcentaje);
+			response.setEstado (estado);
+			response.setMensaje (crearMensaje (estado, mes, porcentaje, restante));
 
 		}
 
 		return response;
+
+	}
+
+	// compareTo: compara dos BigDecimal y devuelve un número negativo, 0 o positivo.
+	/**
+	 * Calcula el estado del presupuesto con los importes exactos, sin el porcentaje redondeado.
+	 * SUPERADO si lo gastado supera el 100% del importe, AVISO si llega al 80 % y NORMAL en otro caso.
+	 *
+	 * @param totalGastado suma de los gastos del mes
+	 * @param importe importe del presupuesto
+	 * @return estado del presupuesto
+	 */
+	private EstadoPresupuesto calcularEstado (BigDecimal totalGastado, BigDecimal importe) {
+
+		EstadoPresupuesto estado = EstadoPresupuesto.NORMAL;
+
+		if (totalGastado.compareTo (importe) > 0) {
+
+			estado = EstadoPresupuesto.SUPERADO;
+
+		} else if (totalGastado.multiply (CIEN).compareTo (importe.multiply (UMBRAL_AVISO)) >= 0) {
+
+			estado = EstadoPresupuesto.AVISO;
+
+		}
+
+		return estado;
+
+	}
+
+	// %%: en formatted, el % sirve para marcar los huecos (%s, %d), para escribir un % se pone %%.
+	/**
+	 * Crea el mensaje que se muestra al usuario según el estado del presupuesto.
+	 *
+	 * @param estado estado del presupuesto
+	 * @param mes mes consultado (de 1 a 12)
+	 * @param porcentaje porcentaje consumido
+	 * @param restante lo que queda (negativo si se ha superado)
+	 * @return mensaje para el usuario
+	 */
+	private String crearMensaje (EstadoPresupuesto estado, Integer mes, BigDecimal porcentaje, BigDecimal restante) {
+
+		String nombreMes = NOMBRES_MESES [mes - 1];
+		String mensaje = null;
+
+		switch (estado) {
+
+			case NORMAL:
+
+				mensaje = "Va bien, te queda %s € del presupuesto de %s."
+					.formatted (formatearNumero (restante), nombreMes);
+				break;
+
+			case AVISO:
+
+				mensaje = "Llevas gastado el %s %% del presupuesto de %s. Te quedan %s €."
+					.formatted (formatearNumero (porcentaje), nombreMes, formatearNumero (restante));
+				break;
+
+			case SUPERADO:
+
+				mensaje = "Has superado el presupuesto de %s en %s €."
+						.formatted (nombreMes, formatearNumero (restante.abs ()));
+				break;
+
+		}
+
+		return mensaje;
+
+	}
+
+	/**
+	 * Escribe un número con formato español de 2 decimales y coma decimal, en el CSV (25.4 pasa a 25,40).
+	 *
+	 * @param numero número que se va a mostrar
+	 * @return número con formato español
+	 */
+	private String formatearNumero (BigDecimal numero) {
+
+		return numero.setScale (2, RoundingMode.HALF_UP).toPlainString ().replace (".", ",");
 
 	}
 
