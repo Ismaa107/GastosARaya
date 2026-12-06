@@ -14,7 +14,9 @@ import com.isma.gastosaraya.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,6 +26,13 @@ import java.util.List;
  */
 @Service
 public class GastoService {
+
+	// BOM: tres bytes al principio del archivo que indican que está en UTF-8.
+	private static final String BOM = "\uFEFF";
+	private static final String SEPARADOR = ";";
+	private static final String SALTO_LINEA = "\r\n";
+	private static final String CABECERA_CSV = "Fecha;Nombre;Categoría;Importe;Método de pago;Descripción";
+	private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern ("dd/MM/yyyy");
 
 	private final GastoRepository gastoRepository;
 	private final CategoriaRepository categoriaRepository;
@@ -151,6 +160,33 @@ public class GastoService {
 
 	}
 
+	// StringBuilder: va juntando el texto del archivo sin crear un String nuevo en cada línea.
+	/**
+	 * Crea un archivo CSV con todos los gastos activos del usuario del más reciente al más antiguo
+	 * preparado para abrirlo en Excel con separador ";" y UTF-8 con BOM.
+	 *
+	 * @param usuarioId id del usuario
+	 * @return contenido del archivo CSV en bytes
+	 */
+	public byte [] exportarGastosCsv (Long usuarioId) {
+
+		List <Gasto> listaGastos = gastoRepository.findByFiltros (usuarioId, null, null, null, null);
+
+		StringBuilder sb = new StringBuilder ();
+		sb.append (BOM);
+		sb.append (CABECERA_CSV);
+		sb.append (SALTO_LINEA);
+
+		for (Gasto g : listaGastos) {
+
+			sb.append (crearLineaCsv (g));
+
+		}
+
+		return sb.toString ().getBytes (StandardCharsets.UTF_8);
+
+	}
+
 	/**
 	 * Busca un gasto activo del usuario o lanza una excepción si no existe.
 	 *
@@ -226,6 +262,45 @@ public class GastoService {
 		}
 
 		return patron;
+
+	}
+
+	/**
+	 * Crea la línea del CSV de un gasto: fecha, nombre, categoría, importe, método de pago y descripción.
+	 *
+	 * @param gasto gasto que se escribe
+	 * @return línea del CSV terminada con salto de línea
+	 */
+	private String crearLineaCsv (Gasto gasto) {
+
+		String importe = gasto.getImporte ().toPlainString ().replace (".", ",");
+		String metodoPago = gasto.getMetodoPago () != null ? gasto.getMetodoPago ().getNombre () : "";
+		String descripcion = gasto.getDescripcion () != null ? gasto.getDescripcion () : "";
+
+		return gasto.getFecha ().format (FORMATO_FECHA) + SEPARADOR + escaparCampo (gasto.getNombre ()) + SEPARADOR
+				+ escaparCampo (gasto.getCategoria ().getNombre ()) + SEPARADOR + importe + SEPARADOR
+				+ metodoPago + SEPARADOR + escaparCampo (descripcion) + SALTO_LINEA;
+
+	}
+
+	/**
+	 * Prepara un texto para el CSV: si contiene el separador, comillas o saltos de línea,
+	 * lo pone entre comillas y duplica las comillas que tenga dentro.
+	 *
+	 * @param texto texto del campo
+	 * @return texto listo para el CSV
+	 */
+	private String escaparCampo (String texto) {
+
+		String resultado = texto;
+
+		if (texto.contains (SEPARADOR) || texto.contains ("\"") || texto.contains ("\n") || texto.contains ("\r")) {
+
+			resultado = "\"" + texto.replace ("\"", "\"\"") + "\"";
+
+		}
+
+		return resultado;
 
 	}
 

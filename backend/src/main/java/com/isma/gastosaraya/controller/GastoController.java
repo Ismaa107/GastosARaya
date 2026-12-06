@@ -6,7 +6,10 @@ import com.isma.gastosaraya.service.GastoService;
 
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -68,6 +72,27 @@ public class GastoController {
 											  @AuthenticationPrincipal Long usuarioId) {
 
 		return gastoService.listarGastos (fechaDesde, fechaHasta, categoriaId, texto, usuarioId);
+
+	}
+
+	// ResponseEntity: respuesta completa (cuerpo, cabeceras y código). Aquí hace falta para añadir cabeceras.
+	// Content-Disposition "attachment": el navegador descarga la respuesta como archivo con ese nombre.
+	/**
+	 * Descarga todos los gastos activos del usuario en un archivo CSV.
+	 *
+	 * @param usuarioId id del usuario que hace la petición (del token)
+	 * @return archivo gastos.csv
+	 */
+	@GetMapping ("/exportar/csv")
+	public ResponseEntity <byte []> exportarGastosCsv (@AuthenticationPrincipal Long usuarioId) {
+
+		byte [] contenido = gastoService.exportarGastosCsv (usuarioId);
+
+		HttpHeaders cabeceras = new HttpHeaders ();
+		cabeceras.setContentType (new MediaType ("text", "csv", StandardCharsets.UTF_8));
+		cabeceras.set (HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"gastos.csv\"");
+
+		return new ResponseEntity <> (contenido, cabeceras, HttpStatus.OK);
 
 	}
 
