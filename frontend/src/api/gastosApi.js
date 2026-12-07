@@ -54,3 +54,16 @@ export async function borrarGasto (id) {
 	await axiosClient.delete ("/gastos/" + id);
 
 }
+
+// responseType "blob": la respuesta se recibe como un archivo (sus bytes tal cual), no como JSON.
+/**
+ * Descarga el CSV con todos los gastos activos del usuario.
+ *
+ * @returns {Promise<Blob>} archivo CSV
+ */
+export async function descargarCsv () {
+
+	const respuesta = await axiosClient.get ("/gastos/exportar/csv", {responseType: "blob"});
+	return respuesta.data;
+
+}

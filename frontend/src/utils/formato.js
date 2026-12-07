@@ -2,7 +2,9 @@
 // Con style "currency" y currency "EUR" añade el símbolo € y deja siempre 2 decimales.
 // useGrouping "always": pone el punto de miles también con 4 cifras (1.234,56 €).
 // En español, por defecto, el punto no aparece hasta las 5 cifras (1234,56 €; 12.345,67 €).
+// maximumFractionDigits: como mucho, ese número de decimales (85 se queda en «85» y 89.66 pasa a «89,66»).
 const FORMATO_IMPORTE = new Intl.NumberFormat ("es-ES", {style: "currency", currency: "EUR", useGrouping: "always"});
+const FORMATO_PORCENTAJE = new Intl.NumberFormat ("es-ES", {maximumFractionDigits: 2});
 
 /**
  * Da formato español a un importe: 1234.5 pasa a ser «1.234,50 €».
@@ -13,6 +15,18 @@ const FORMATO_IMPORTE = new Intl.NumberFormat ("es-ES", {style: "currency", curr
 export function formatearImporte (importe) {
 
 	return FORMATO_IMPORTE.format (importe);
+
+}
+
+/**
+ * Da formato español a un porcentaje: 89.66 pasa a ser «89,66 %».
+ *
+ * @param {number} porcentaje porcentaje tal como llega de la API
+ * @returns {string} porcentaje con coma decimal y el símbolo %
+ */
+export function formatearPorcentaje (porcentaje) {
+
+	return FORMATO_PORCENTAJE.format (porcentaje) + " %";
 
 }
 
