@@ -33,7 +33,7 @@ public class PresupuestoService {
 	private static final int ANIO_MAXIMO = 2100;
 	private static final BigDecimal CIEN = new BigDecimal ("100");
 	private static final BigDecimal UMBRAL_AVISO = new BigDecimal ("80");
-	private static String [] NOMBRES_MESES = {"enero", "febrero", "marzo", "abril", "mayo", "junio",
+	private static final String [] NOMBRES_MESES = {"enero", "febrero", "marzo", "abril", "mayo", "junio",
 											"julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
 
 	private final PresupuestoRepository presupuestoRepository;
@@ -177,7 +177,7 @@ public class PresupuestoService {
 	// compareTo: compara dos BigDecimal y devuelve un número negativo, 0 o positivo.
 	/**
 	 * Calcula el estado del presupuesto con los importes exactos, sin el porcentaje redondeado.
-	 * SUPERADO si lo gastado supera el 100% del importe, AVISO si llega al 80 % y NORMAL en otro caso.
+	 * SUPERADO si lo gastado supera el 100% del importe, AVISO si llega al 80% y NORMAL en otro caso.
 	 *
 	 * @param totalGastado suma de los gastos del mes
 	 * @param importe importe del presupuesto
@@ -220,7 +220,7 @@ public class PresupuestoService {
 
 			case NORMAL:
 
-				mensaje = "Va bien, te queda %s € del presupuesto de %s."
+				mensaje = "Está bien, te quedan %s € del presupuesto de %s."
 					.formatted (formatearNumero (restante), nombreMes);
 				break;
 
