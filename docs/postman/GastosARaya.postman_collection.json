@@ -177,6 +177,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "body": {
@@ -282,7 +292,10 @@
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "noauth"
+      }
     },
     {
       "name": "Aislamiento entre usuarios",
@@ -416,11 +429,686 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Ana busca \"compra\"",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?texto=compra",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "texto",
+                  "value": "compra",
+                  "description": "Contiene \"compra\" en el nombre"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana ve resumen Noviembre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard?anio=2026&mes=11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard"
+              ],
+              "query": [
+                {
+                  "key": "anio",
+                  "value": "2026",
+                  "description": "Año resumen"
+                },
+                {
+                  "key": "mes",
+                  "value": "11",
+                  "description": "Mes inexistente"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana ve presupuesto Noviembre",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAna}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana quita presupuesto Noviembre",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{tokenAna}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Filtros",
+      "item": [
+        {
+          "name": "Sin filtros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": null,
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Categoría",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?categoriaId=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "categoriaId",
+                  "value": "5",
+                  "description": "Solo restaurantes"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fechas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?fechaDesde=2026-11-01&fechaHasta=2026-11-30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "fechaDesde",
+                  "value": "2026-11-01",
+                  "description": "Fecha mínima"
+                },
+                {
+                  "key": "fechaHasta",
+                  "value": "2026-11-30",
+                  "description": "Fecha máxima"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fecha formato incorrecto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?fechaDesde=30/11/2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "fechaDesde",
+                  "value": "30/11/2026",
+                  "description": "Fecha mínima"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fechas inversas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?fechaDesde=2026-11-30&fechaHasta=2026-11-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "fechaDesde",
+                  "value": "2026-11-30",
+                  "description": "Fecha mínima"
+                },
+                {
+                  "key": "fechaHasta",
+                  "value": "2026-11-01",
+                  "description": "Fecha máxima"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Combinados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?fechaDesde=2026-11-01&categoriaId=1&texto=compra",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "fechaDesde",
+                  "value": "2026-11-01",
+                  "description": "Fecha mínima"
+                },
+                {
+                  "key": "categoriaId",
+                  "value": "1",
+                  "description": "Id categoría"
+                },
+                {
+                  "key": "texto",
+                  "value": "compra",
+                  "description": "Contiene \"compra\" en el nombre"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Texto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?texto=compra",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "texto",
+                  "value": "compra",
+                  "description": "Gastos con \"compra\" en nombre\n"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Texto mayus",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gastos?texto=COMPRA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "texto",
+                  "value": "COMPRA",
+                  "description": "Gastos con \"compra\" en nombre\n"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Presupuesto",
+      "item": [
+        {
+          "name": "Ver presupuesto Noviembre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver presupuesto mes 13",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/13",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "13"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver presupuesto año 1999",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/1999/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "1999",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver presupuesto mes texto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fijar presupuesto de 600",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"importe\": 600\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar presupuesto a 500",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"importe\": 500\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fijar presupuesto negativo",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"importe\": -5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fijar presupuesto vacío",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Quitar presupuesto Noviembre",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Quitar presupuesto inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/presupuestos/2026/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "presupuestos",
+                "2026",
+                "11"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Ver resumen de Noviembre",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard?anio=2026&mes=11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard"
+              ],
+              "query": [
+                {
+                  "key": "anio",
+                  "value": "2026",
+                  "description": "Año resumen"
+                },
+                {
+                  "key": "mes",
+                  "value": "11",
+                  "description": "Mes resumen"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver resumen de mes actual",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver resumen con mes 13",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard?anio=2026&mes=13",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard"
+              ],
+              "query": [
+                {
+                  "key": "anio",
+                  "value": "2026",
+                  "description": "Año resumen"
+                },
+                {
+                  "key": "mes",
+                  "value": "13",
+                  "description": "Mes inexistente"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
     {
       "name": "Listar categorías",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categorias",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar categorías desde un origen no permitido (CORS)",
       "request": {
         "method": "GET",
         "header": [
@@ -457,6 +1145,47 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar gastos sin token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "GET",
         "header": [],
         "url": {
@@ -592,11 +1321,21 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n\t\"nombre\": \"Cena con amigos\",\r\n\t\"importe\": 45.80,\r\n\t\"fecha\": \"2026-11-28\",\r\n\t\"categoriaId\": 5,\r\n\t\"metodoPago\": \"TARJETA\",\r\n\t\"descripcion\": \"Pizzería del centro\"\r\n}",
+          "raw": "{\r\n\t\"nombre\": \"Cena con amigos\",\r\n\t\"importe\": 1234.56,\r\n\t\"fecha\": \"2026-11-28\",\r\n\t\"categoriaId\": 5,\r\n\t\"metodoPago\": \"TARJETA\",\r\n\t\"descripcion\": \"Pizzería del centro\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -721,23 +1460,12 @@
     },
     {
       "name": "Editar gasto",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              ""
-            ]
-          }
-        }
-      ],
       "request": {
         "method": "PUT",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"categoriaId\": 5,\r\n    \"categoriaNombre\": \"Restaurantes\",\r\n    \"descripcion\": \"Pizzería del centro\",\r\n    \"fecha\": \"2026-01-01\",\r\n    \"id\": 45,\r\n    \"importe\": 52.30,\r\n    \"metodoPago\": \"TARJETA\",\r\n    \"metodoPagoNombre\": \"Tarjeta\",\r\n    \"nombre\": \"Cena con amigos\"\r\n}",
+          "raw": "{\r\n  \"nombre\": \"Cena con amigos\",\r\n  \"importe\": 52.30,\r\n  \"fecha\": \"2026-11-28\",\r\n  \"categoriaId\": 5,\r\n  \"metodoPago\": \"TARJETA\",\r\n  \"descripcion\": \"Pizzería del centro\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -760,6 +1488,16 @@
     {
       "name": "Borrar gasto",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "DELETE",
         "header": [],
         "url": {
@@ -800,7 +1538,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"categoriaId\": 99,\r\n    \"categoriaNombre\": \"Restaurantes\",\r\n    \"descripcion\": \"Pizzería del centro\",\r\n    \"fecha\": \"2026-11-28\",\r\n    \"id\": 45,\r\n    \"importe\": 52.30,\r\n    \"metodoPago\": \"TARJETA\",\r\n    \"metodoPagoNombre\": \"Tarjeta\",\r\n    \"nombre\": \"Cena con amigos\"\r\n}",
+          "raw": "{\r\n  \"nombre\": \"Cena con amigos\",\r\n  \"importe\": 52.30,\r\n  \"fecha\": \"2026-11-28\",\r\n  \"categoriaId\": 99,\r\n  \"metodoPago\": \"TARJETA\",\r\n  \"descripcion\": \"Pizzería del centro\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -836,6 +1574,25 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Exportar CSV",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gastos/exportar/csv",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "gastos",
+            "exportar",
+            "csv"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "auth": {
@@ -851,14 +1608,14 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": ""
+      "value": "http://localhost:8080/api"
     },
     {
       "key": "gastoId",
       "value": ""
     },
     {
-      "key": "null",
+      "key": "gastoAnaId",
       "value": ""
     },
     {
@@ -867,10 +1624,6 @@
     },
     {
       "key": "token",
-      "value": ""
-    },
-    {
-      "key": "gastoAnaId",
       "value": ""
     }
   ]
