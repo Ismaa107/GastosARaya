@@ -1,6 +1,6 @@
 # Entorno de desarrollo – Gastos a Raya
 
-Versiones instaladas en cada equipo. Versiones instaladas en cada equipo. Deben coincidir en la versión mayor de Java, Node y PostgreSQL. IntelliJ puede diferir (versión gratuita en los dos).
+Versiones instaladas en cada equipo. Deben coincidir en la versión mayor de Java, Node y PostgreSQL. IntelliJ puede diferir (versión gratuita en los dos).
 
 | Herramienta | PC – Windows 11 | Portátil – Linux Mint | Notas |
 |---|---|---|---|
